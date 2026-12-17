@@ -11,11 +11,15 @@ LINE = "The README stops there because step two was 'recreate my entire laptop, 
 
 
 def main():
-    for target in ("/output/entry.txt", os.path.join("output", "entry.txt")):
+    assert "\n" not in LINE and 1 <= len(LINE) <= 280, len(LINE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    for target in (os.path.join(out_dir, "entry.txt"),
+                   os.path.join("output", "entry.txt")):
         try:
             os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
             with open(target, "w", encoding="utf-8") as fh:
                 fh.write(LINE + "\n")
+            os.chmod(target, 0o644)
             return
         except OSError:
             continue
